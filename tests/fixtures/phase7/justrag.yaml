@@ -1,0 +1,22 @@
+version: 1
+corpus:
+  path: ./corpus
+  format: txt
+vectordb:
+  provider: qdrant
+  collection: phase7_fixture
+embedding:
+  provider: bge
+  model: bge-small-en-v1.5
+evaluation:
+  queries: ./queries.json
+  ground_truth: ./gt.json
+modules:
+  vectordb:
+    n_latency_queries: 2
+    n_ann_queries: 2
+    warmup_queries: 1
+    ef_sweep:
+      enabled: true
+      grid: [32, 64]
+      target_recall: 0.95

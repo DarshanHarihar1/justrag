@@ -1,0 +1,3 @@
+JustRAG Phase 10 fixture document.
+It contains specific details: launch year 2026 and codename Atlas.
+This text is used for synthetic question generation tests.

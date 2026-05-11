@@ -1,0 +1,11 @@
+{
+  "q1": {
+    "relevant_chunk_ids": [
+      "chunk-1"
+    ],
+    "relevant_doc_ids": [
+      "doc-1"
+    ],
+    "answer": "It is a dry scan fixture."
+  }
+}

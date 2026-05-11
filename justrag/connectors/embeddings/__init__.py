@@ -1,0 +1,1 @@
+"""Embedding connector implementations."""

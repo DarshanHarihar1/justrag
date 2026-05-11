@@ -1,0 +1,3 @@
+Chunking fixtures help test deterministic strategy scoring.
+This document is intentionally short but has multiple sentences.
+It allows fixed, recursive, and sentence strategies to produce different splits.

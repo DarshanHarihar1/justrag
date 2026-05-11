@@ -1,0 +1,2 @@
+Retrieval scoring compares dense, sparse, and hybrid retrieval modes.
+Sparse retrieval uses lexical token matching for exact phrase coverage.

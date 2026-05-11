@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "relevant_chunk_ids": ["doc-0"],
+    "relevant_doc_ids": ["doc-0"]
+  },
+  "q2": {
+    "relevant_chunk_ids": ["doc-1"],
+    "relevant_doc_ids": ["doc-1"]
+  }
+}

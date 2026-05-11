@@ -1,0 +1,30 @@
+version: 1
+corpus:
+  path: ./corpus
+  format: txt
+vectordb:
+  provider: qdrant
+  collection: phase9_fixture
+embedding:
+  provider: bge
+  model: bge-small-en-v1.5
+retrieval:
+  mode: dense
+  top_k: 3
+reranker:
+  provider: none
+  model:
+  top_n: 2
+evaluation:
+  queries: ./queries.json
+  ground_truth: ./gt.json
+modules:
+  reranker:
+    candidates:
+      - provider: bge
+        model: bge-reranker-base
+      - provider: none
+        model:
+    sla_p95_ms: 300
+    candidate_set_top_n: 3
+    n_eval_queries: 2

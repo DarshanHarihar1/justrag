@@ -1,0 +1,2 @@
+Reranker analysis compares baseline ordering against model-scored ordering.
+The module reports metric deltas, latency overhead, and recommendation output.

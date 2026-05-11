@@ -1,0 +1,13 @@
+version: 1
+corpus:
+  path: ./corpus
+  format: txt
+vectordb:
+  provider: qdrant
+  collection: phase5_fixture
+embedding:
+  provider: bge
+  model: bge-small-en-v1.5
+evaluation:
+  queries: ./queries.json
+  ground_truth: ./gt.json

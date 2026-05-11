@@ -1,0 +1,10 @@
+{
+  "q1": {
+    "relevant_chunk_ids": ["chunk-1"],
+    "answer": "Revenue in 2023 was 12.5M USD."
+  },
+  "q2": {
+    "relevant_chunk_ids": ["chunk-2"],
+    "answer": "March had the highest growth."
+  }
+}

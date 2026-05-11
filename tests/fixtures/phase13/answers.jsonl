@@ -1,0 +1,2 @@
+{"query_id":"q1","query_text":"What was revenue in 2023?","answer":"Revenue in 2023 was 12.5M USD.","retrieved_chunk_ids":["chunk-1"]}
+{"query_id":"q2","query_text":"Which month had the highest growth?","answer":"March had the highest growth at 14 percent.","retrieved_chunk_ids":["chunk-2"]}

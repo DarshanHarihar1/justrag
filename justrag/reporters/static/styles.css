@@ -1,0 +1,55 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 1.5rem;
+  line-height: 1.4;
+}
+
+header, section {
+  margin-bottom: 1.5rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.level-good {
+  border-left: 4px solid #2e8b57;
+}
+
+.level-warning {
+  border-left: 4px solid #e3a000;
+}
+
+.level-critical {
+  border-left: 4px solid #b22222;
+}
+
+.level-skipped {
+  border-left: 4px solid #555;
+}
+
+.banner {
+  background: #fff5cc;
+  border: 1px solid #ddc55c;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.trace {
+  border: 1px solid #ddd;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.trace ul {
+  margin: 0.4rem 0 0 1.2rem;
+}

@@ -1,0 +1,2 @@
+Vector DB profiling measures warm latency and ANN recall.
+The ef_search knob can trade latency for recall on self-hosted HNSW indexes.

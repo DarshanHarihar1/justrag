@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://justrag.dev/schemas/scan_result.v1.json",
+  "title": "JustRAG ScanResult v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "justrag_version",
+    "run_id",
+    "started_at",
+    "duration_ms",
+    "config_path",
+    "config_hash",
+    "corpus",
+    "queries",
+    "ci_status",
+    "failed_thresholds",
+    "modules",
+    "total_cost_usd",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "justrag_version": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "config_path": {
+      "type": "string"
+    },
+    "config_hash": {
+      "type": "string"
+    },
+    "corpus": {
+      "type": "object",
+      "required": [
+        "path",
+        "n_documents",
+        "language"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "n_documents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "language": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "queries": {
+      "type": "object",
+      "required": [
+        "n",
+        "source"
+      ],
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "user",
+            "synth"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ci_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "failed_thresholds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "module",
+          "metric",
+          "value",
+          "threshold"
+        ],
+        "properties": {
+          "module": {
+            "type": "string"
+          },
+          "metric": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "verdict",
+          "metrics",
+          "duration_ms",
+          "cost_usd",
+          "warnings",
+          "recommendations"
+        ],
+        "properties": {
+          "verdict": {
+            "type": "object",
+            "required": [
+              "level",
+              "headline"
+            ]
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cost_usd": {
+            "type": "number"
+          },
+          "warnings": {
+            "type": "array"
+          },
+          "recommendations": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "total_cost_usd": {
+      "type": "number"
+    },
+    "warnings": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}

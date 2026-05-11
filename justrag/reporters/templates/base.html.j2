@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>justrag report {{ run_id }}</title>
+    <style>{{ inline_css }}</style>
+  </head>
+  <body>
+    <header>
+      <h1>justrag Diagnostic Report</h1>
+      <p>run_id={{ run_id }} | ci_status={{ ci_status }}</p>
+      <p>corpus={{ corpus_path }} | queries={{ n_queries }}</p>
+      {% if redacted %}
+      <p class="banner">Text redaction is enabled for this report.</p>
+      {% endif %}
+    </header>
+
+    <section>
+      <h2>Module Verdicts</h2>
+      <div class="cards">
+        {% for card in module_cards %}
+        <article class="card level-{{ card.level }}">
+          <h3>{{ card.name }}</h3>
+          <p>{{ card.level }} - {{ card.headline }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section>
+      <h2>Top Recommendations</h2>
+      {% if recommendations %}
+      <ul>
+        {% for rec in recommendations %}
+        <li><strong>{{ rec.module }}</strong>: {{ rec.summary }} ({{ rec.rationale }})</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No recommendations.</p>
+      {% endif %}
+    </section>
+
+    <section id="visual-debugger">
+      <h2>Visual Query Debugger</h2>
+      {% if debugger_truncated %}
+      <p class="banner">Showing first {{ debugger_visible_traces }} of {{ debugger_total_traces }} traces.</p>
+      {% endif %}
+      <div class="filters">
+        <label>Verdict
+          <select id="filter-verdict">
+            <option value="">all</option>
+            <option value="failed">failed</option>
+            <option value="partial">partial</option>
+            <option value="correct">correct</option>
+          </select>
+        </label>
+        <label>Source <input id="filter-source" type="text" /></label>
+        <label>Pattern
+          <select id="filter-pattern">
+            <option value="">all</option>
+            {% for pattern in debugger_failure_patterns %}
+            <option value="{{ pattern }}">{{ pattern }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Search <input id="filter-query" type="text" /></label>
+      </div>
+      <div id="trace-list"></div>
+      <script id="debugger-traces" type="application/json">{{ debugger_traces_json }}</script>
+    </section>
+
+    <section id="latency-budget">
+      <h2>Latency Budget</h2>
+      {% if latency_steps %}
+      <table>
+        <thead><tr><th>step</th><th>avg_ms</th><th>p95_ms</th><th>share</th></tr></thead>
+        <tbody>
+          {% for step in latency_steps %}
+          <tr><td>{{ step.name }}</td><td>{{ step.avg_ms }}</td><td>{{ step.p95_ms }}</td><td>{{ step.step_share }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>No latency breakdown available.</p>
+      {% endif %}
+    </section>
+
+    <section id="dead-zone">
+      <h2>Dead Zone</h2>
+      {% if dead_zone_chunks %}
+      <ul>
+        {% for chunk_id in dead_zone_chunks %}
+        <li>{{ chunk_id }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No dead-zone chunks reported.</p>
+      {% endif %}
+    </section>
+
+    <section id="connector-activity">
+      <h2>Connector Activity</h2>
+      <table>
+        <thead><tr><th>module</th><th>cost_usd</th><th>duration_ms</th><th>warnings</th></tr></thead>
+        <tbody>
+          {% for item in connector_activity %}
+          <tr><td>{{ item.module }}</td><td>{{ item.cost_usd }}</td><td>{{ item.duration_ms }}</td><td>{{ item.warning_count }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section id="appendix">
+      <h2>Appendix</h2>
+      <h3>Context Summary</h3>
+      <pre>{{ context_summary_json }}</pre>
+      <h3>Config Snapshot</h3>
+      <pre>{{ config_snapshot_json }}</pre>
+    </section>
+
+    <script>{{ inline_js }}</script>
+  </body>
+</html>

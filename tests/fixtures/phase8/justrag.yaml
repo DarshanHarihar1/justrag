@@ -1,0 +1,23 @@
+version: 1
+corpus:
+  path: ./corpus
+  format: txt
+vectordb:
+  provider: qdrant
+  collection: phase8_fixture
+embedding:
+  provider: bge
+  model: bge-small-en-v1.5
+retrieval:
+  mode: dense
+  top_k: 2
+evaluation:
+  queries: ./queries.json
+  ground_truth: ./gt.json
+modules:
+  retrieval:
+    compare_modes: [dense, sparse, hybrid]
+    n_eval_queries: 2
+    persist_traces: true
+    rrf_k: 60
+    fusion_weight_dense: 0.5

@@ -1,0 +1,36 @@
+---
+description: justrag project conventions and implementation scope
+alwaysApply: false
+---
+
+# justrag Project Rule
+
+Use this rule when working on this repository's design and implementation docs.
+
+## Scope
+
+- Follow the phased plan in `design/IMPLEMENTATION-PHASES.md`.
+- Keep changes aligned with `design/00-overall-lld.md` and `design/01-core-engine-lld.md`.
+- Respect v1 vs v1.1 boundaries documented in the design files.
+
+## Product and naming
+
+- Use `justrag` consistently in docs and examples.
+- Keep command examples in the form: `justrag scan`, `justrag bench`, `justrag fix`, `justrag report`.
+
+## Security and auth
+
+- Enforce BYOK-only behavior in documentation and implementation notes.
+- Do not add free/shared API-key fallback behavior unless explicitly requested.
+
+## Documentation hygiene
+
+- Keep docs practical and implementation-oriented.
+- Prefer canonical metric names (for example: `ndcg_at_5`, `recall_at_10`).
+- Avoid introducing features into v1 that are explicitly deferred to v1.1.
+
+## Code quality
+
+- Do not add dead code, unused helpers, or placeholder branches that are never executed.
+- Keep code readable: clear naming, small focused functions, and straightforward control flow.
+- Avoid waste code: no duplicated logic, unnecessary abstractions, or speculative code paths without current use.
