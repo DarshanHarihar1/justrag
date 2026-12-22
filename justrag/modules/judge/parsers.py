@@ -27,9 +27,21 @@ def _first_json_object(text: str) -> str:
     if start < 0:
         raise JudgeParseError("No JSON object found")
     depth = 0
+    in_string = False
+    escaped = False
     for idx in range(start, len(text)):
         ch = text[idx]
-        if ch == "{":
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch == "{":
             depth += 1
         elif ch == "}":
             depth -= 1
