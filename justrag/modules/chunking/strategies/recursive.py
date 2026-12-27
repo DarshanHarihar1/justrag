@@ -24,7 +24,13 @@ class RecursiveStrategy:
                     if len(segment) <= chunk_size:
                         chunks.append((cursor, cursor + len(segment), segment))
                     else:
-                        chunks.extend(FixedStrategy().split(segment, chunk_size=chunk_size, overlap_pct=overlap_pct))
+                        fallback = FixedStrategy().split(
+                            segment, chunk_size=chunk_size, overlap_pct=overlap_pct
+                        )
+                        chunks.extend(
+                            (cursor + start, cursor + end, chunk_text)
+                            for start, end, chunk_text in fallback
+                        )
                     cursor += len(segment) + len(sep)
                 if chunks:
                     return chunks
